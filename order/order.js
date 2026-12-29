@@ -5,7 +5,7 @@ import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/fir
 const PRODUCTS = [
   { id:'robe',        name:'Custom Robe',                cat:'Clothing',    price:20,   hasColour:true,  hasSizes:true,  hasName:true,  hasText:true,  colours:['Ivory','Blush Pink','Light Pink','Sage Green','Black','Blue'] },
   { id:'lace-robe',   name:'Lace Edge Robe',             cat:'Clothing',    price:18,   hasColour:true,  hasSizes:true,  hasName:true,  hasText:true,  colours:['Ivory','Blush','Lilac'] },
-  { id:'slippers',    name:'Personalised Slippers',      cat:'Clothing',    price:9,    hasColour:true,  hasSizes:true,  hasName:true,  hasText:true,  colours:['White','Pink','Black'] },
+  { id:'slippers',    name:'Personalised Slippers',      cat:'Clothing',    price:11,    hasColour:true,  hasSizes:true,  hasName:true,  hasText:true,  colours:['White','Pink','Black'] },
   { id:'socks',       name:'Groomsman Socks',            cat:'Clothing',    price:5,    hasColour:true,  hasSizes:false, hasName:true,  hasText:true,  colours:['Black','Navy'] },
   { id:'boxers',      name:'Personalised Boxers',        cat:'Clothing',    price:7.5,  hasColour:false, hasSizes:true,  hasName:true,  hasText:true,  colours:[] },
   { id:'scrunchies',  name:'Scrunchies',                 cat:'Clothing',    price:3.5,  hasColour:true,  hasSizes:false, hasName:true,  hasText:false, colours:['Pink','Sage','Lilac','White'] },
@@ -15,8 +15,8 @@ const PRODUCTS = [
   { id:'apron-c',     name:'Child Apron',                cat:'Clothing',    price:9,    hasColour:true,  hasSizes:false, hasName:true,  hasText:true,  colours:['Pink','Blue','Natural'] },
   { id:'memorial',    name:'Memorial Cloth',             cat:'Clothing',    price:18,   hasColour:false, hasSizes:false, hasName:false, hasText:true,  colours:[] },
   { id:'fans',        name:'Fans',                       cat:'Clothing',    price:3,    hasColour:false, hasSizes:false, hasName:true,  hasText:false, colours:[] },
-  { id:'fg-basket',   name:'Flower Girl Basket',         cat:'Accessories', price:15,   hasColour:true,  hasSizes:false, hasName:true,  hasText:true,  colours:['Natural','Rose Gold','Green'] },
-  { id:'fg-wand',     name:'Flower Girl Wand',           cat:'Accessories', price:12,   hasColour:true,  hasSizes:false, hasName:true,  hasText:false, colours:['Pink','White','Lilac'] },
+  { id:'fg-basket',   name:'Flower Girl Basket',         cat:'Accessories', price:16,   hasColour:true,  hasSizes:false, hasName:true,  hasText:true,  colours:['Natural','Rose Gold','Green'] },
+  { id:'fg-wand',     name:'Flower Girl Wand',           cat:'Accessories', price:18,   hasColour:true,  hasSizes:false, hasName:true,  hasText:false, colours:['Pink','White','Lilac'] },
   { id:'hanger',      name:'Personalised Hangers',       cat:'Accessories', price:5.5,  hasColour:false, hasSizes:false, hasName:true,  hasText:true,  colours:[] },
   { id:'hanger-tag',  name:'Hanger Tags',                cat:'Accessories', price:5,    hasColour:false, hasSizes:false, hasName:true,  hasText:true,  colours:[] },
   { id:'claw-clip',   name:'Claw Clip with Ribbon',      cat:'Accessories', price:4.5,  hasColour:true,  hasSizes:false, hasName:false, hasText:false, colours:['Pink','Sage','White'] },
@@ -148,7 +148,7 @@ function renderItemBlock(product) {
                 `).join('')}
                 <button class="qty-pill ${item.qty > 10 ? 'selected' : ''} qty-more" data-id="${product.id}">10+</button>
             </div>
-            ${item.qty > 10 ? `<input type="number" class="qty-manual-input" data-id="${product.id}" value="${item.qty}" min="11" max="100" style="margin-top:10px;width:100px;padding:8px 12px;border:1.5px solid #8fa88f;border-radius:8px;font-size:0.95rem;font-family:'Inter',sans-serif;outline:none">` : ''}
+            ${item.qty > 10 ? `<input type="number" class="qty-manual-input" data-id="${product.id}" value="${item.qty}" min="11" max="100" style="margin-top:10px;width:100px;padding:8px 12px;border:1.5px solid var(--sage);color:var(--text);border-radius:8px;font-size:0.95rem;font-family:'Inter',sans-serif">` : ''}
             <span class="qty-line-total" id="linetotal-${product.id}">£${(product.price * item.qty).toFixed(2)}</span>
         </div>
 
@@ -195,7 +195,7 @@ function renderItemBlock(product) {
             <label>Any other notes for this item?</label>
             <textarea data-id="${product.id}" data-field="instructions" rows="2" placeholder="Font preferences, special requests...">${item.instructions||''}</textarea>
         </div>
-        ` : '<p style="color:#888;font-size:0.9rem;padding:8px 0">No personalisation needed for this item.</p>'}
+        ` : '<p style="color:var(--muted);font-size:1rem;padding:8px 0">No personalisation needed for this item.</p>'}
     </div>`;
 }
 
@@ -385,7 +385,7 @@ function validateStep2() {
             // They haven't answered same/different
             const wrap = document.getElementById(`sameToggleWrap-${item.product.id}`);
             if (wrap) {
-                wrap.style.border = '2px solid #e05a6a';
+                wrap.style.border = '2px solid var(--error)';
                 wrap.style.borderRadius = '12px';
                 wrap.style.padding = '12px';
                 wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });

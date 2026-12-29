@@ -1,9 +1,20 @@
 /* css/base.css */
 :root {
-    --primary-green: #8fa88f;
-    --text-dark: #2c2c2c;
-    --accent-beige: #f8f4ed;
-    --light-bg: #fbf9f5;
+    --primary: #566A58;       /* main buttons, prices, links, small labels */
+    --primary-hover: #4A5B4C; /* --primary, slightly darker */
+    --sage: #A9BBA8;          /* icons, borders, dividers; never text */
+    --sage-pale: #E6ECE4;     /* soft section backgrounds */
+    --blush: #F3E4DF;         /* badges and small accents only */
+    --cream: #FBF8F4;         /* page background */
+    --text: #3A403B;          /* headings and body text */
+    --muted: #5F625E;         /* captions and secondary text */
+    --overlay: 46, 34, 28;    /* warm brown-black: rgba(var(--overlay), 0.7) */
+    --error: #991B1B;         /* order form errors only */
+
+    --radius: 8px;
+    --shadow: 0 2px 12px rgba(58, 64, 59, 0.08);
+    --section-space: 96px;
+    --header-height: 72px;
     
     --font-heading: 'Playfair Display', serif;
     --font-body: 'Inter', sans-serif;
@@ -19,7 +30,7 @@
 h1, h2, h3 {
     font-family: var(--font-heading);
     line-height: 1.15;
-    color: var(--text-dark);
+    color: var(--text);
 }
 
 h1 { 
@@ -28,5 +39,5 @@ h1 {
 
 p {
     font-size: 1.05rem;
-    color: #444;
+    color: var(--text);
 }

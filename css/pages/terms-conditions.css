@@ -2,13 +2,13 @@
 
 .terms-page {
     padding: 100px 0 120px;
-    background: white;
+    background: var(--cream);
 }
 
 .terms-page h1 {
     text-align: center;
     font-size: clamp(2.6rem, 6vw, 3.6rem);
-    color: #3f4a3f;
+    color: var(--text);
     margin-bottom: 70px;
 }
 
@@ -17,7 +17,7 @@
     margin: 0 auto;
     font-size: 1.08rem;
     line-height: 1.9;
-    color: #444;
+    color: var(--text);
     text-align: center;
 }
 
@@ -25,9 +25,9 @@
     margin-bottom: 34px;
 }
 
-/* Cool faded green line */
+/* Faded line */
 .terms-content h2 {
-    color: #3f4a3f;
+    color: var(--text);
     margin: 60px 0 25px;
     font-size: 1.45rem;
     text-align: center;
@@ -39,7 +39,7 @@
     display: block;
     width: 160px;
     height: 2px;
-    background: linear-gradient(to right, transparent 0%, #8fa88f 20%, #8fa88f 80%, transparent 100%);
+    background: linear-gradient(to right, transparent 0%, var(--sage) 20%, var(--sage) 80%, transparent 100%);
     margin: 0 auto 22px;
 }
 
@@ -48,7 +48,7 @@
     position: fixed;
     bottom: 30px;
     right: 30px;
-    background: var(--primary-green);
+    background: var(--primary);
     color: white;
     padding: 14px 24px;
     border-radius: 50px;
@@ -64,5 +64,5 @@
 .floating-order-btn:hover {
     transform: translateY(-4px);
     box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-    background: #7a917a;
+    background: var(--primary-hover);
 }

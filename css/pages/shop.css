@@ -184,10 +184,59 @@
     .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .filter-btn { margin-right: 24px; }
 }
+/* READ MORE — only shown on phones, where descriptions are cut to two lines */
+.read-more { display: none; }
+
+/* PHONES: one card per row, photo on the left */
 @media (max-width: 600px) {
-    .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .product-card-desc { font-size: 0.875rem; }
-    .swatch-label { flex-basis: 100%; }
-    /* Leaves room for the badge along the top of a narrow photo */
+    .products-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .product-card { flex-direction: row; }
+
+    /* The words set the card's height and the photo fills it */
+    .product-card-img { width: 38%; aspect-ratio: auto; }
+    .product-card-img > img { position: absolute; inset: 0; }
+    .coming-soon-label { padding: 0 8px; }
+
+    .product-card-body { min-width: 0; padding: 12px; }
+    .product-card-body h3 { margin-bottom: 4px; }
+    .product-card-desc { margin-bottom: 8px; font-size: 0.875rem; }
+    .product-card-desc.is-clamped {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+    }
+    .read-more:not([hidden]) {
+        display: block;
+        align-self: flex-start;
+        min-height: 44px;
+        margin: -12px 0 -4px;
+        padding: 0 8px 0 0;
+        border: none;
+        background: none;
+        color: var(--primary);
+        font: inherit;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .product-card-footer {
+        flex-flow: row wrap;
+        align-items: center;
+        padding-top: 12px;
+    }
+    .product-card .btn-order { flex: 1 0 auto; min-height: 44px; }
+
+    /* Badge top left, heart bottom right, photo count bottom left, arrows between */
+    .card-badge { padding: 0 6px; font-size: 0.6875rem; letter-spacing: 0.04em; }
     .heart-btn { top: auto; bottom: 8px; }
+    .photo-prev { left: 4px; }
+    .photo-next { right: 4px; }
+    /* Small circles, but a full 44px area to tap */
+    .photo-arrow::before,
+    .heart-btn::before { content: ''; position: absolute; inset: -6px; }
+}
+@media (max-width: 360px) {
+    .swatch-label { flex-basis: 100%; }
 }

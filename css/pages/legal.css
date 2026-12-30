@@ -54,6 +54,8 @@
 .legal-section:first-child { padding-top: 0; }
 .legal-section:last-child { padding-bottom: 0; border-bottom: none; }
 .legal-section h2 { margin-bottom: 24px; }
+.legal-section h3 { margin: 32px 0 8px; scroll-margin-top: calc(var(--header-height) + 16px); }
+.legal-section h2 + h3 { margin-top: 0; }
 .legal-section p { margin-bottom: 16px; }
 .legal-section p:last-child { margin-bottom: 0; }
 .legal-section ul {

@@ -1,5 +1,20 @@
 /* css/pages/home.css */
 
+/* ── LOGO ── writes itself once when the page opens.
+   Change --write-time to make the writing faster or slower.
+   On each stroke, --l is its length; --at and --for are when it starts and how long it takes, as a share of --write-time.
+   Anyone who has asked their device for less movement sees the finished logo straight away. */
+@media (prefers-reduced-motion: no-preference) {
+    .logo-pen { --write-time: 3.2s; }
+    .logo-pen path {
+        stroke-dasharray: var(--l) 9999px;
+        animation: logo-write calc(var(--for) * var(--write-time)) linear calc(0.3s + var(--at) * var(--write-time)) backwards;
+    }
+    .logo-pen rect { animation: logo-finish 0.3s linear calc(0.3s + var(--write-time)) backwards; }
+}
+@keyframes logo-write { from { stroke-dashoffset: calc(var(--l) + 1px); } }
+@keyframes logo-finish { from { fill-opacity: 0; } }
+
 /* ── HERO ── */
 .hero {
     position: relative;

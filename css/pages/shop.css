@@ -137,6 +137,43 @@
     line-height: 24px;
 }
 
+/* Flower Girl Bundle and Beer Mat: the important part always in view, with a blurred copy of the photo filling the space around it */
+.product-card-img.blur-fill { container-type: size; }
+.product-card-img.blur-fill::before {
+    content: '';
+    position: absolute;
+    inset: -24px;
+    background: url('../../images/slideshow/productcard/flower-girl-bundle.jpg') center / cover;
+    filter: blur(16px);
+}
+.product-card-img.blur-fill img {
+    position: absolute;
+    inset: 0;
+    width: min(100cqw, 103cqh);
+    height: auto;
+    margin: auto;
+    aspect-ratio: 1485 / 1440;
+    object-position: 28% 50%;
+    /* Fades the top and bottom edges into the blur */
+    -webkit-mask-image: linear-gradient(transparent, black 8%, black 95%, transparent);
+    mask-image: linear-gradient(transparent, black 8%, black 95%, transparent);
+}
+/* Beer Mat: fills the card on bigger screens; on phones the blur leaves room for the full names */
+.product-card-img.beer-mat::before { background-image: url('../../images/slideshow/productcard/beer-mat.jpg'); }
+.product-card-img.beer-mat img {
+    width: min(100cqw, 80cqh);
+    aspect-ratio: 4 / 5;
+    object-position: 55% 50%;
+}
+@media (min-width: 601px) {
+    .product-card-img.beer-mat img {
+        width: 100%;
+        height: 100%;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+}
+
 /* CARD CONTENT */
 .product-price.price-ask { font-size: 0.875rem; white-space: normal; }
 .product-card-desc { margin-bottom: 16px; color: var(--muted); }

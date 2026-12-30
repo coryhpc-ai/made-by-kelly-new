@@ -48,8 +48,8 @@ document.querySelectorAll('.product-card-img[data-photos]').forEach(box => {
         box.append(btn);
     });
     box.append(count);
-    // data-wide: sideways photos show whole, so the ends of a set aren't cut off
-    if (box.dataset.wide) img.addEventListener('load', () => { img.style.objectFit = img.naturalWidth > img.naturalHeight ? 'contain' : ''; });
+    // A "#62" after a photo's name slides the crop 62% across, to keep the important part in view
+    img.addEventListener('load', () => { img.style.objectPosition = `${photos[current].split('#')[1] || 50}% 50%`; });
     show(0);
 });
 

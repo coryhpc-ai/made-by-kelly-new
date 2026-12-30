@@ -80,7 +80,6 @@
 .products-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(256px, 1fr));
-    grid-auto-rows: 1fr;
     gap: 24px;
 }
 
@@ -137,9 +136,6 @@
     font-weight: 600;
     line-height: 24px;
 }
-
-/* Wide photo where cropping would cut items out of the set */
-.product-card-img.show-all img { object-fit: contain; }
 
 /* CARD CONTENT */
 .product-price.price-ask { font-size: 0.875rem; white-space: normal; }

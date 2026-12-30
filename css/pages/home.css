@@ -156,9 +156,21 @@
     grid-auto-rows: 1fr;
     gap: 24px;
 }
+.featured-title { margin-top: 64px; }
 .sellers-cta { margin-top: 48px; text-align: center; }
 @media (max-width: 1024px) {
     .sellers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Three cards, centred, the same size as the row above */
+.featured-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: calc(75% - 6px);
+    margin: 0 auto;
+}
+@media (max-width: 1024px) { .featured-grid { max-width: none; } }
+@media (max-width: 600px) {
+    .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
+    .featured-grid .seller-card:first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 480px) {
     .sellers-grid { gap: 16px; }
